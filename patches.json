@@ -1,0 +1,56 @@
+{
+  "install_path": "",
+  "target": "IDMan.exe",
+  "processes": [
+    "IDMan.exe",
+    "idm.exe",
+    "IDMIECC.exe",
+    "IDMShellExt.exe"
+  ],
+  "version_note": "针对 IDMan.exe 6.43.18.1 (x86, 6518128 bytes)。补丁基于注册标志 0x7C4D24 的 4 处判断：0=Full, 非0=Trial。签名含上下文保证唯一命中，已在隔离副本验证。",
+  "patches": [
+    {
+      "name": "flag_patch_401E6E",
+      "signature": "00 2B 75 0C 39 1D 24 4D 7C 00",
+      "offset_adjust": 10,
+      "old": "0F 85 0D 01 00 00",
+      "new": "90 90 90 90 90 90",
+      "desc": "NOP jne：flag!=0 原本跳到函数尾部，强制走 Full 功能路径"
+    },
+    {
+      "name": "flag_patch_403739",
+      "signature": "8D DE FF FF 39 1D 24 4D 7C 00",
+      "offset_adjust": 10,
+      "old": "0F 85 12 03 00 00",
+      "new": "90 90 90 90 90 90",
+      "desc": "NOP jne：强制不跳到 Trial 分支"
+    },
+    {
+      "name": "flag_patch_403A86",
+      "signature": "09 8D 4D E8 39 1D 24 4D 7C 00",
+      "offset_adjust": 10,
+      "old": "74 07",
+      "new": "EB 07",
+      "desc": "je->jmp：强制跳到 push 'Full' 分支"
+    },
+    {
+      "name": "flag_patch_403DFA",
+      "signature": "E8 A7 95 27 00 83 C4 08 85 C0 0F 84 FB 00 00 00 39 3D 24 4D 7C 00",
+      "offset_adjust": 22,
+      "old": "0F 85 EF 00 00 00",
+      "new": "90 90 90 90 90 90",
+      "desc": "NOP jne：强制走 Full 分支"
+    }
+  ],
+  "registry": {
+    "Software\\DownloadManager": {
+      "FName": { "type": "sz", "value": "Internet Download Manager" },
+      "LName": { "type": "sz", "value": "Registered" },
+      "Email": { "type": "sz", "value": "registered@internetdownloadmanager.com" },
+      "Serial": { "type": "sz", "value": "AUTO" },
+      "cID": { "type": "dword", "value": 1 },
+      "LT": { "type": "dword", "value": 1 }
+    }
+  },
+  "restart_after": true
+}
